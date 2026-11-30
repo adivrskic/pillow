@@ -1,0 +1,66 @@
+@layer pillow.components {
+  .pw-dialog {
+    inline-size: min(30rem, calc(100vw - 32px));
+    max-block-size: calc(100dvh - 32px);
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--pw-radius) * 1.75);
+    background-color: var(--pw-base);
+    color: var(--pw-ink);
+    box-shadow:
+      var(--pw-rim),
+      0 30px 90px light-dark(rgb(30 38 66 / 0.3), rgb(0 0 0 / 0.6));
+    outline: 1px solid var(--pw-outline);
+  }
+  .pw-dialog[data-size="sm"] {
+    inline-size: min(23rem, calc(100vw - 32px));
+  }
+  .pw-dialog[data-size="lg"] {
+    inline-size: min(46rem, calc(100vw - 32px));
+  }
+  .pw-dialog::backdrop {
+    background-color: light-dark(rgb(150 160 188 / 0.42), rgb(8 10 14 / 0.6));
+  }
+  .pw-dialog-body {
+    display: grid;
+    gap: 16px;
+    padding: 28px;
+  }
+  .pw-dialog-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .pw-dialog-head > .pw-field-action {
+    inline-size: 32px;
+    block-size: 32px;
+    margin: -2px -8px 0 0;
+  }
+  .pw-dialog-heading {
+    margin: 0;
+    font-size: 1.3125rem;
+    font-weight: 550;
+    line-height: 1.3;
+  }
+  .pw-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-block-start: 8px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pw-dialog[open] {
+      animation: pw-float 240ms var(--pw-ease);
+    }
+    .pw-dialog[open]::backdrop {
+      animation: pw-fade 240ms;
+    }
+  }
+  @keyframes pw-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}

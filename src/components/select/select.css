@@ -1,0 +1,36 @@
+@layer pillow.components {
+  .pw-select {
+    position: relative;
+    background: var(--pw-face);
+    box-shadow: var(--pw-rim), var(--pw-raise-1);
+  }
+  .pw-select > .pw-icon {
+    position: absolute;
+    inset-inline-end: 14px;
+    pointer-events: none;
+    color: var(--pw-ink-soft);
+  }
+  .pw-select > .pw-field-input {
+    margin-inline: -16px;
+    inline-size: calc(100% + 32px);
+    flex: none;
+    padding-inline: 16px 42px;
+    cursor: pointer;
+    border-radius: inherit;
+    text-overflow: ellipsis;
+  }
+  .pw-select[data-size="sm"] > .pw-field-input {
+    margin-inline: -12px;
+    inline-size: calc(100% + 24px);
+    padding-inline: 12px 38px;
+  }
+  .pw-select[data-size="lg"] > .pw-field-input {
+    margin-inline: -20px;
+    inline-size: calc(100% + 40px);
+    padding-inline: 20px 46px;
+  }
+  .pw-select option {
+    background-color: var(--pw-base);
+    color: var(--pw-ink);
+  }
+}

@@ -1,0 +1,38 @@
+@layer pillow.components {
+  .pw-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-sizing: border-box;
+    min-inline-size: 26px;
+    min-block-size: 26px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 550;
+    line-height: 1.2;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: var(--tone);
+    background-color: var(--pw-base);
+    box-shadow: var(--pw-raise-1);
+    outline: 1px solid var(--pw-outline);
+    outline-offset: -1px;
+  }
+  .pw-badge[data-variant="pressed"] {
+    background-color: var(--pw-well);
+    box-shadow: var(--pw-press-1);
+  }
+  .pw-badge[data-variant="solid"] {
+    background-color: var(--tone);
+    color: oklch(from var(--tone) calc(0.18 + clamp(0, (0.66 - l) * 1000, 1) * 0.81) 0 h);
+    box-shadow: var(--pw-raise-1);
+  }
+  .pw-badge-dot {
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+}

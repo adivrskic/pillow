@@ -1,0 +1,33 @@
+@layer pillow.components {
+  .pw-radio {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+  .pw-radio > legend {
+    padding: 0;
+    margin-block-end: 14px;
+    color: var(--pw-ink);
+  }
+  .pw-radio[data-orientation="horizontal"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+  }
+  .pw-radio-dot {
+    position: relative;
+    pointer-events: none;
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 50%;
+    background: oklch(from var(--pw-accent) calc(0.18 + clamp(0, (0.66 - l) * 1000, 1) * 0.81) 0 h);
+    scale: 0;
+    transition: scale var(--pw-speed) var(--pw-ease);
+  }
+  .pw-check-input:checked ~ .pw-radio-dot {
+    scale: 1;
+  }
+}

@@ -1,0 +1,50 @@
+@layer pillow.components {
+  .pw-field-box.pw-number[data-size] {
+    padding-inline: 5px;
+    inline-size: fit-content;
+  }
+  .pw-field[data-block] .pw-number {
+    inline-size: auto;
+  }
+  .pw-number > .pw-field-input {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    inline-size: 4.5ch;
+  }
+  .pw-number-step {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: calc(var(--pw-h-md) - 10px);
+    block-size: calc(var(--pw-h-md) - 10px);
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--pw-radius) * 0.6);
+    color: var(--pw-ink);
+    background: var(--pw-face);
+    box-shadow: var(--pw-rim), var(--pw-raise-1);
+    cursor: pointer;
+    transition: box-shadow var(--pw-speed);
+  }
+  .pw-field-box[data-size="sm"] > .pw-number-step {
+    inline-size: calc(var(--pw-h-sm) - 8px);
+    block-size: calc(var(--pw-h-sm) - 8px);
+  }
+  .pw-field-box[data-size="lg"] > .pw-number-step {
+    inline-size: calc(var(--pw-h-lg) - 12px);
+    block-size: calc(var(--pw-h-lg) - 12px);
+  }
+  .pw-number-step:active {
+    background: var(--pw-well);
+    box-shadow: var(--pw-press-1);
+  }
+  .pw-number-step:disabled {
+    opacity: 0.4;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  .pw-number-step:focus-visible {
+    outline: 2px solid var(--pw-accent-ink);
+    outline-offset: 1px;
+  }
+}

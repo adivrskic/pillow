@@ -1,0 +1,47 @@
+@layer pillow.components {
+  .pw-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-block-size: var(--pw-h-sm);
+    padding: 4px 15px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    color: var(--pw-ink);
+    background: var(--pw-face);
+    box-shadow: var(--pw-rim), var(--pw-raise-1);
+    outline: 1px solid var(--pw-outline);
+    outline-offset: -1px;
+    transition: box-shadow var(--pw-speed);
+  }
+  .pw-chip[data-button] {
+    cursor: pointer;
+  }
+  .pw-chip[data-button]:hover {
+    box-shadow: var(--pw-rim), var(--pw-raise-2);
+  }
+  .pw-chip:is([aria-pressed="true"], [data-button]:active) {
+    background: var(--pw-well);
+    box-shadow: var(--pw-press-1);
+    color: var(--pw-accent-ink);
+    font-weight: 550;
+  }
+  .pw-chip:focus-visible {
+    outline: 2px solid var(--pw-accent-ink);
+    outline-offset: 3px;
+  }
+  .pw-chip:is(:disabled, [data-disabled]) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .pw-chip > .pw-field-action {
+    margin-inline: -4px -10px;
+    inline-size: 26px;
+    block-size: 26px;
+    font-size: 0.8125rem;
+  }
+}

@@ -1,0 +1,52 @@
+@layer pillow.components {
+  .pw-meter {
+    display: inline-grid;
+    justify-items: center;
+    gap: 12px;
+    color: var(--pw-ink);
+  }
+  .pw-meter-track {
+    position: relative;
+    inline-size: 38px;
+    block-size: var(--size);
+    border-radius: 999px;
+    background-color: var(--pw-well);
+    box-shadow: var(--pw-press-1);
+    outline: 1px solid var(--pw-outline);
+    outline-offset: -1px;
+  }
+  .pw-meter-bar {
+    position: absolute;
+    inset-inline: 6px;
+    inset-block-end: 6px;
+    min-block-size: 26px;
+    block-size: calc((100% - 12px) * var(--share));
+    border-radius: 999px;
+    background: linear-gradient(
+      to top,
+      var(--from, var(--tone)),
+      var(--to, oklch(from var(--tone) calc(l + 0.12) c calc(h + 22)))
+    );
+    transition: block-size 500ms var(--pw-ease);
+  }
+  .pw-meter[data-glow] .pw-meter-bar {
+    box-shadow: 0 4px 18px oklch(from var(--from, var(--tone)) l c h / 0.5);
+  }
+  .pw-meter-text {
+    display: grid;
+    justify-items: center;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--pw-ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .pw-meter-text > strong {
+    color: var(--pw-ink);
+    font-weight: 600;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pw-meter-bar {
+      transition: none;
+    }
+  }
+}

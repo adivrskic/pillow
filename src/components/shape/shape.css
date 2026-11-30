@@ -1,0 +1,70 @@
+@layer pillow.components {
+  .pw-shape {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--size);
+    block-size: var(--size);
+    color: var(--pw-ink);
+  }
+  .pw-shape > svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    --k: calc(var(--size) / 160px);
+  }
+  .pw-shape-face {
+    fill: var(--pw-base);
+  }
+  .pw-shape:not([data-variant="pressed"]) > svg {
+    filter: drop-shadow(
+        calc(var(--pw-sx) * 8px * var(--pw-depth)) calc(var(--pw-sy) * 8px * var(--pw-depth))
+          calc(10px * var(--pw-depth) * var(--pw-soft)) var(--pw-shade)
+      )
+      drop-shadow(
+        calc(var(--pw-sx) * -7px * var(--pw-depth)) calc(var(--pw-sy) * -7px * var(--pw-depth))
+          calc(9px * var(--pw-depth) * var(--pw-soft)) var(--pw-shine)
+      );
+  }
+  .pw-shape[data-variant="pressed"] > svg {
+    background-color: var(--pw-well);
+  }
+  .pw-shape-hole {
+    fill: var(--pw-base);
+    filter: drop-shadow(
+        calc(var(--pw-sx) * 6px * var(--pw-depth)) calc(var(--pw-sy) * 6px * var(--pw-depth))
+          calc(7px * var(--pw-depth) * var(--pw-soft)) var(--pw-shade)
+      )
+      drop-shadow(
+        calc(var(--pw-sx) * -6px * var(--pw-depth)) calc(var(--pw-sy) * -6px * var(--pw-depth))
+          calc(7px * var(--pw-depth) * var(--pw-soft)) var(--pw-shine)
+      );
+  }
+  .pw-shape-curve {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      var(--pw-away),
+      oklch(from var(--pw-base) calc(l + 0.035) c h),
+      oklch(from var(--pw-base) calc(l - 0.05) calc(c * 1.4) h)
+    );
+  }
+  .pw-shape[data-variant="concave"] > .pw-shape-curve {
+    background: linear-gradient(
+      var(--pw-away),
+      oklch(from var(--pw-base) calc(l - 0.05) calc(c * 1.4) h),
+      oklch(from var(--pw-base) calc(l + 0.035) c h)
+    );
+  }
+  .pw-shape-content {
+    position: relative;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pw-shape[data-spin] > svg > path {
+      transform-origin: 100px 100px;
+      animation: pw-turn 60s linear infinite;
+    }
+  }
+}

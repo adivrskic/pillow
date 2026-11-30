@@ -1,0 +1,72 @@
+@layer pillow.components {
+  .pw-tabs {
+    display: grid;
+    gap: 20px;
+    inline-size: 100%;
+    min-inline-size: 0;
+    color: var(--pw-ink);
+  }
+  .pw-tabs[data-orientation="vertical"] {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+  .pw-tabs-list {
+    display: flex;
+    gap: 6px;
+    padding: 4px;
+    margin: -4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pw-tabs[data-orientation="vertical"] > .pw-tabs-list {
+    flex-direction: column;
+  }
+  .pw-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    min-block-size: var(--pw-h-md);
+    padding: 4px 18px;
+    border: 0;
+    border-radius: calc(var(--pw-radius) * 0.85);
+    background: none;
+    color: var(--pw-ink-soft);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 550;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      color var(--pw-speed),
+      box-shadow var(--pw-speed);
+  }
+  .pw-tab:hover {
+    color: var(--pw-ink);
+  }
+  .pw-tab[aria-selected="true"] {
+    color: var(--pw-accent-ink);
+    background-color: var(--pw-well);
+    box-shadow: var(--pw-press-1);
+  }
+  .pw-tab:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .pw-tab:focus-visible,
+  .pw-tabs-panel:focus-visible {
+    outline: 2px solid var(--pw-accent-ink);
+  }
+  .pw-tabs-panel {
+    min-inline-size: 0;
+    border-radius: calc(var(--pw-radius) * 0.5);
+    outline-offset: 4px;
+    line-height: 1.6;
+  }
+  @media (forced-colors: active) {
+    .pw-tab[aria-selected="true"] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

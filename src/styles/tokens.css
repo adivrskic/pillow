@@ -1,0 +1,217 @@
+/*
+ * Pillow's whole look comes from the seven inputs on :root. Everything below them is
+ * derived, so changing --pw-base or --pw-light restyles every component inside that scope.
+ */
+@layer pillow.tokens, pillow.components;
+
+@property --pw-light {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: -45deg;
+}
+@property --pw-depth {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@property --pw-soft {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@property --pw-intensity {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@layer pillow.tokens {
+  :where(:root) {
+    color-scheme: light dark;
+
+    --pw-base: light-dark(#e4ddf7, #28233f);
+    --pw-accent: light-dark(#6a41d8, #b8a0ff);
+    --pw-light: -45deg;
+    --pw-depth: 1;
+    --pw-soft: 1;
+    --pw-intensity: 1;
+    --pw-radius: 16px;
+
+    --pw-h-sm: 34px;
+    --pw-h-md: 42px;
+    --pw-h-lg: 52px;
+    --pw-ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+    --pw-speed: 180ms;
+  }
+
+  :where([data-pw-scheme="light"]) {
+    color-scheme: light;
+  }
+  :where([data-pw-scheme="dark"]) {
+    color-scheme: dark;
+  }
+
+  @media (pointer: coarse) {
+    :where(:root) {
+      --pw-h-sm: 44px;
+      --pw-h-md: 46px;
+    }
+  }
+
+  :where(:root, [data-pillow]) {
+    /* Where shadows fall: the opposite side from the light. */
+    --pw-sx: calc(sin(var(--pw-light)) * -1);
+    --pw-sy: cos(var(--pw-light));
+    --pw-away: calc(var(--pw-light) + 180deg);
+
+    /* The same material, in shade and in light. */
+    --pw-shade: oklch(
+      from var(--pw-base) calc(l - (0.085 + 0.03 * l) * var(--pw-intensity)) calc(c * 2.2) h
+    );
+    --pw-shade-far: oklch(from var(--pw-shade) l c h / 0.55);
+    --pw-shine: oklch(from var(--pw-base) calc(l + (0.04 + 0.05 * l) * var(--pw-intensity)) c h);
+    --pw-shine-far: oklch(from var(--pw-shine) l c h / 0.65);
+    --pw-hi: oklch(from var(--pw-base) calc(l + 0.022) c h);
+    --pw-lo: oklch(from var(--pw-base) calc(l - 0.022) calc(c * 1.25) h);
+    --pw-well: oklch(from var(--pw-base) calc(l - 0.016) calc(c * 1.2) h);
+
+    /* Ink flips between dark and pale with the lightness of the base. */
+    --pw-ink: oklch(
+      from var(--pw-base) calc(0.4 + clamp(0, (0.6 - l) * 1000, 1) * 0.52)
+        calc(min(c * 5, 0.095) * (1 - clamp(0, (0.6 - l) * 1000, 1) * 0.7)) h
+    );
+    --pw-ink-soft: oklch(
+      from var(--pw-base) calc(0.475 + clamp(0, (0.6 - l) * 1000, 1) * 0.285)
+        calc(min(c * 4, 0.075) * (1 - clamp(0, (0.6 - l) * 1000, 1) * 0.6)) h
+    );
+    --pw-line: oklch(
+      from var(--pw-base) calc(0.585 + clamp(0, (0.6 - l) * 1000, 1) * 0.035) calc(min(c * 4, 0.07) * (1 - clamp(0, (0.6 - l) * 1000, 1) * 0.4)) h
+    );
+    --pw-tint: oklch(from var(--pw-ink) l c h / 0.05);
+
+    --pw-accent-ink: light-dark(
+      oklch(from var(--pw-accent) min(l, 0.5) c h),
+      oklch(from var(--pw-accent) max(l, 0.76) c h)
+    );
+    --pw-success: light-dark(oklch(0.44 0.1 160), oklch(0.8 0.13 160));
+    --pw-warning: light-dark(oklch(0.455 0.1 65), oklch(0.82 0.13 75));
+    --pw-danger: light-dark(oklch(0.47 0.17 20), oklch(0.77 0.13 20));
+    --pw-info: light-dark(oklch(0.45 0.11 245), oklch(0.79 0.1 240));
+
+    /* An edge that catches the light. */
+    --pw-rim: inset calc(var(--pw-sx) * 1.2px) calc(var(--pw-sy) * 1.2px) 0.5px
+      oklch(from var(--pw-shine) l c h / 0.8);
+
+    --pw-raise-1:
+      calc(var(--pw-sx) * 3px * var(--pw-depth)) calc(var(--pw-sy) * 3px * var(--pw-depth))
+        calc(6px * var(--pw-depth) * var(--pw-soft)) var(--pw-shade),
+      calc(var(--pw-sx) * -3px * var(--pw-depth)) calc(var(--pw-sy) * -3px * var(--pw-depth))
+        calc(6px * var(--pw-depth) * var(--pw-soft)) var(--pw-shine);
+    --pw-raise-2:
+      calc(var(--pw-sx) * 4px * var(--pw-depth)) calc(var(--pw-sy) * 4px * var(--pw-depth))
+        calc(10px * var(--pw-depth) * var(--pw-soft)) var(--pw-shade-far),
+      calc(var(--pw-sx) * 11px * var(--pw-depth)) calc(var(--pw-sy) * 11px * var(--pw-depth))
+        calc(26px * var(--pw-depth) * var(--pw-soft)) var(--pw-shade-far),
+      calc(var(--pw-sx) * -4px * var(--pw-depth)) calc(var(--pw-sy) * -4px * var(--pw-depth))
+        calc(10px * var(--pw-depth) * var(--pw-soft)) var(--pw-shine-far),
+      calc(var(--pw-sx) * -11px * var(--pw-depth)) calc(var(--pw-sy) * -11px * var(--pw-depth))
+        calc(26px * var(--pw-depth) * var(--pw-soft)) var(--pw-shine-far);
+    --pw-raise-3:
+      calc(var(--pw-sx) * 8px * var(--pw-depth)) calc(var(--pw-sy) * 8px * var(--pw-depth))
+        calc(20px * var(--pw-depth) * var(--pw-soft)) var(--pw-shade-far),
+      calc(var(--pw-sx) * 28px * var(--pw-depth)) calc(var(--pw-sy) * 28px * var(--pw-depth))
+        calc(64px * var(--pw-depth) * var(--pw-soft)) var(--pw-shade-far),
+      calc(var(--pw-sx) * -8px * var(--pw-depth)) calc(var(--pw-sy) * -8px * var(--pw-depth))
+        calc(20px * var(--pw-depth) * var(--pw-soft)) var(--pw-shine-far),
+      calc(var(--pw-sx) * -28px * var(--pw-depth)) calc(var(--pw-sy) * -28px * var(--pw-depth))
+        calc(64px * var(--pw-depth) * var(--pw-soft)) var(--pw-shine-far);
+
+    --pw-press-1:
+      inset calc(var(--pw-sx) * 2.5px * var(--pw-depth)) calc(var(--pw-sy) * 2.5px * var(--pw-depth))
+        calc(5px * var(--pw-depth) * var(--pw-soft)) var(--pw-shade),
+      inset calc(var(--pw-sx) * -2.5px * var(--pw-depth)) calc(var(--pw-sy) * -2.5px * var(--pw-depth))
+        calc(5px * var(--pw-depth) * var(--pw-soft)) var(--pw-shine);
+    --pw-press-2:
+      inset calc(var(--pw-sx) * 6px * var(--pw-depth)) calc(var(--pw-sy) * 6px * var(--pw-depth))
+        calc(14px * var(--pw-depth) * var(--pw-soft)) var(--pw-shade),
+      inset calc(var(--pw-sx) * -6px * var(--pw-depth)) calc(var(--pw-sy) * -6px * var(--pw-depth))
+        calc(14px * var(--pw-depth) * var(--pw-soft)) var(--pw-shine);
+
+    --pw-face: linear-gradient(var(--pw-away), var(--pw-hi), var(--pw-lo));
+    --pw-face-in: linear-gradient(var(--pw-away), var(--pw-lo), var(--pw-hi));
+    --pw-outline: transparent;
+  }
+
+  /* People who ask for more contrast get a drawn edge on every surface. */
+  @media (prefers-contrast: more) {
+    :where(:root, [data-pillow]) {
+      --pw-outline: var(--pw-ink);
+      --pw-ink-soft: var(--pw-ink);
+      --pw-line: var(--pw-ink);
+    }
+  }
+  :where([data-pw-contrast="high"]) {
+    --pw-outline: var(--pw-line);
+    --pw-ink-soft: var(--pw-ink);
+  }
+}
+
+@layer pillow.components {
+  /* Opt in to the page background and ink. Nothing here touches bare elements. */
+  .pw-page {
+    background-color: var(--pw-base);
+    color: var(--pw-ink);
+  }
+
+  .pw-theme {
+    background-color: var(--pw-base);
+    color: var(--pw-ink);
+  }
+
+  .pw-sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pw-icon {
+    inline-size: 1.15em;
+    block-size: 1.15em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Tones are shared: any element with data-tone gets its own --tone. */
+  [data-tone] {
+    --tone: var(--pw-ink);
+  }
+  [data-tone="accent"] {
+    --tone: var(--pw-accent-ink);
+  }
+  [data-tone="success"] {
+    --tone: var(--pw-success);
+  }
+  [data-tone="warning"] {
+    --tone: var(--pw-warning);
+  }
+  [data-tone="danger"] {
+    --tone: var(--pw-danger);
+  }
+  [data-tone="info"] {
+    --tone: var(--pw-info);
+  }
+
+  @media (forced-colors: active) {
+    :where(.pw-raised, .pw-pressed, .pw-control) {
+      border: 1px solid CanvasText;
+    }
+  }
+}

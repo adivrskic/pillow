@@ -1,0 +1,116 @@
+@layer pillow.components {
+  .pw-field {
+    display: grid;
+    gap: 8px;
+    inline-size: 100%;
+    max-inline-size: 22rem;
+    color: var(--pw-ink);
+  }
+  .pw-field[data-block] {
+    max-inline-size: none;
+  }
+  .pw-field-label {
+    font-size: 0.875rem;
+    font-weight: 550;
+    line-height: 1.3;
+  }
+  .pw-field-hint {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--pw-ink-soft);
+    margin: 0;
+  }
+  .pw-field-hint[data-tone="danger"] {
+    color: var(--pw-danger);
+  }
+  .pw-field-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: var(--pw-h-md);
+    padding-inline: 16px;
+    border-radius: calc(var(--pw-radius) * 0.85);
+    background-color: var(--pw-well);
+    box-shadow: var(--pw-press-1);
+    outline: 1px solid var(--pw-outline);
+    outline-offset: -1px;
+    font-size: 0.9375rem;
+    transition: outline-color var(--pw-speed);
+  }
+  .pw-field-box[data-size="sm"] {
+    min-block-size: var(--pw-h-sm);
+    padding-inline: 12px;
+    font-size: 0.875rem;
+  }
+  .pw-field-box[data-size="lg"] {
+    min-block-size: var(--pw-h-lg);
+    padding-inline: 20px;
+    font-size: 1.0625rem;
+  }
+  .pw-field-box:hover {
+    outline-color: oklch(from var(--pw-line) l c h / 0.45);
+  }
+  .pw-field-box:focus-within {
+    outline: 2px solid var(--pw-accent-ink);
+  }
+  .pw-field[data-invalid] .pw-field-box {
+    outline: 1.5px solid var(--pw-danger);
+  }
+  .pw-field[data-disabled] {
+    opacity: 0.55;
+  }
+  .pw-field-input {
+    flex: 1;
+    min-inline-size: 0;
+    inline-size: 100%;
+    align-self: stretch;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    outline: none;
+    appearance: none;
+  }
+  .pw-field-input::placeholder {
+    color: var(--pw-ink-soft);
+    opacity: 1;
+  }
+  textarea.pw-field-input {
+    padding-block: 12px;
+    line-height: 1.5;
+    resize: vertical;
+    min-block-size: 5.5rem;
+  }
+  .pw-field-slot {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    color: var(--pw-ink-soft);
+  }
+  .pw-field-slot svg {
+    inline-size: 1.15em;
+    block-size: 1.15em;
+  }
+  .pw-field-action {
+    display: grid;
+    place-items: center;
+    inline-size: 28px;
+    block-size: 28px;
+    margin-inline-end: -6px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--pw-ink-soft);
+    cursor: pointer;
+  }
+  .pw-field-action:hover {
+    color: var(--pw-ink);
+    background: var(--pw-tint);
+  }
+  .pw-field-action:focus-visible {
+    outline: 2px solid var(--pw-accent-ink);
+  }
+}

@@ -1,0 +1,41 @@
+@layer pillow.components {
+  .pw-skeleton {
+    display: grid;
+    gap: 10px;
+    inline-size: var(--w, 100%);
+  }
+  .pw-skeleton > span {
+    block-size: var(--h, 14px);
+    border-radius: 999px;
+    background-color: var(--pw-well);
+    background-image: linear-gradient(100deg, transparent 30%, var(--pw-shine-far) 50%, transparent 70%);
+    background-size: 240% 100%;
+    background-position: 130% 0;
+    box-shadow: var(--pw-press-1);
+  }
+  .pw-skeleton[data-shape="text"] > span:last-child:not(:first-child) {
+    inline-size: 62%;
+  }
+  .pw-skeleton[data-shape="block"] > span {
+    block-size: var(--h, 120px);
+    border-radius: calc(var(--pw-radius) * 1.25);
+  }
+  .pw-skeleton[data-shape="circle"] {
+    inline-size: var(--w, 48px);
+  }
+  .pw-skeleton[data-shape="circle"] > span {
+    block-size: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pw-skeleton > span {
+      animation: pw-shimmer 2.2s ease-in-out infinite;
+    }
+  }
+  @keyframes pw-shimmer {
+    to {
+      background-position: -60% 0;
+    }
+  }
+}

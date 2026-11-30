@@ -1,0 +1,104 @@
+@layer pillow.components {
+  .pw-command {
+    inline-size: min(38rem, calc(100vw - 24px));
+    max-block-size: min(34rem, calc(100dvh - 24px));
+    margin: min(12vh, 110px) auto auto;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--pw-radius) * 1.6);
+    background-color: var(--pw-base);
+    color: var(--pw-ink);
+    overflow: hidden;
+    box-shadow:
+      var(--pw-rim),
+      0 30px 90px light-dark(rgb(30 38 66 / 0.3), rgb(0 0 0 / 0.6));
+    outline: 1px solid var(--pw-outline);
+  }
+  .pw-command::backdrop {
+    background-color: light-dark(rgb(150 160 188 / 0.42), rgb(8 10 14 / 0.6));
+  }
+  .pw-command-body {
+    display: flex;
+    flex-direction: column;
+    max-block-size: inherit;
+  }
+  .pw-command-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+    min-block-size: 52px;
+    margin: 12px 12px 4px;
+    padding-inline: 18px;
+    border-radius: calc(var(--pw-radius) * 1.1);
+    background-color: var(--pw-well);
+    box-shadow: var(--pw-press-1);
+    color: var(--pw-ink-soft);
+    outline: 1px solid var(--pw-outline);
+  }
+  .pw-command-box > .pw-field-input {
+    color: var(--pw-ink);
+    font-size: 1.0625rem;
+  }
+  .pw-command-box > .pw-field-input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .pw-command-box:focus-within {
+    outline: 2px solid var(--pw-accent-ink);
+  }
+  .pw-command-list {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px 12px 12px;
+    scroll-padding-block: 34px 8px;
+  }
+  .pw-command-group {
+    padding: 12px 14px 5px;
+    font-size: 0.8125rem;
+    font-weight: 550;
+    color: var(--pw-ink-soft);
+  }
+  .pw-command-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-block-size: 44px;
+    box-sizing: border-box;
+    padding: 7px 14px;
+    border-radius: calc(var(--pw-radius) * 0.85);
+    cursor: pointer;
+  }
+  .pw-command-item > .pw-button-icon {
+    color: var(--pw-ink-soft);
+  }
+  .pw-command-item .pw-field-hint {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pw-command-item[aria-selected="true"] {
+    background: var(--pw-face);
+    box-shadow: var(--pw-rim), var(--pw-raise-1);
+  }
+  .pw-command-empty {
+    margin: 0;
+    padding: 18px 28px 30px;
+    color: var(--pw-ink-soft);
+  }
+  .pw-command-footer {
+    flex: none;
+    padding: 2px 26px 16px;
+    font-size: 0.8125rem;
+    color: var(--pw-ink-soft);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pw-command[open] {
+      animation: pw-float 180ms var(--pw-ease);
+    }
+  }
+  @media (forced-colors: active) {
+    .pw-command-item[aria-selected="true"] {
+      outline: 2px solid Highlight;
+    }
+  }
+}

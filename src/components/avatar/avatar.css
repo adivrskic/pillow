@@ -1,0 +1,46 @@
+@layer pillow.components {
+  .pw-avatar {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--size);
+    block-size: var(--size);
+    border-radius: 50%;
+    background: var(--pw-face);
+    box-shadow: var(--pw-rim), var(--pw-raise-1);
+    color: var(--pw-ink);
+    font-size: calc(var(--size) * 0.36);
+    font-weight: 550;
+    outline: 1px solid var(--pw-outline);
+    outline-offset: -1px;
+  }
+  .pw-avatar[data-shape="square"] {
+    border-radius: 28%;
+  }
+  .pw-avatar > img {
+    inline-size: calc(100% - max(4px, 8%));
+    block-size: calc(100% - max(4px, 8%));
+    border-radius: inherit;
+    object-fit: cover;
+  }
+  .pw-avatar-status {
+    position: absolute;
+    inset-block-end: 2%;
+    inset-inline-end: 2%;
+    box-sizing: border-box;
+    inline-size: max(9px, 24%);
+    block-size: max(9px, 24%);
+    border-radius: 50%;
+    border: 2px solid var(--pw-base);
+    background-color: var(--pw-success);
+  }
+  .pw-avatar-status[data-status="away"] {
+    background: linear-gradient(90deg, var(--pw-warning) 50%, var(--pw-base) 50%);
+    box-shadow: inset 0 0 0 1.5px var(--pw-warning);
+  }
+  .pw-avatar-status[data-status="offline"] {
+    background-color: var(--pw-base);
+    box-shadow: inset 0 0 0 2px var(--pw-line);
+  }
+}

@@ -1,0 +1,37 @@
+@layer pillow.components {
+  .pw-field-box.pw-color[data-size] {
+    padding-inline-start: 7px;
+  }
+  .pw-color > .pw-field-input {
+    font-variant-numeric: tabular-nums;
+    inline-size: 9ch;
+  }
+  .pw-color-swatch {
+    flex: none;
+    inline-size: 30px;
+    block-size: 28px;
+    padding: 0;
+    border: 0;
+    appearance: none;
+    background: none;
+    cursor: pointer;
+    border-radius: calc(var(--pw-radius) * 0.5);
+    box-shadow: var(--pw-raise-1);
+    overflow: hidden;
+  }
+  .pw-color-swatch::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+  .pw-color-swatch::-webkit-color-swatch {
+    border: 0;
+    border-radius: inherit;
+  }
+  .pw-color-swatch::-moz-color-swatch {
+    border: 0;
+    border-radius: inherit;
+  }
+  .pw-color-swatch:focus-visible {
+    outline: 2px solid var(--pw-accent-ink);
+    outline-offset: 2px;
+  }
+}

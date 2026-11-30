@@ -1,0 +1,79 @@
+@layer pillow.components {
+  .pw-check {
+    display: inline-flex;
+    gap: 12px;
+    align-items: flex-start;
+    inline-size: fit-content;
+    color: var(--pw-ink);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    cursor: pointer;
+  }
+  .pw-check[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .pw-check-box {
+    position: relative;
+    flex: none;
+    inline-size: 24px;
+    block-size: 24px;
+    display: grid;
+    place-items: center;
+  }
+  .pw-check-input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    appearance: none;
+    cursor: inherit;
+    border-radius: calc(var(--pw-radius) * 0.45);
+    background-color: var(--pw-well);
+    box-shadow: var(--pw-press-1);
+    outline: 1.5px solid var(--pw-line);
+    outline-offset: -1.5px;
+    transition:
+      background-color var(--pw-speed),
+      box-shadow var(--pw-speed);
+  }
+  .pw-check-input[type="radio"] {
+    border-radius: 50%;
+  }
+  .pw-check-input:is(:checked, :indeterminate) {
+    outline-color: transparent;
+    background-color: var(--pw-accent);
+    box-shadow: var(--pw-raise-1);
+  }
+  .pw-check-input:focus-visible {
+    outline: 2px solid var(--pw-accent-ink);
+    outline-offset: 3px;
+  }
+  .pw-check-box > .pw-icon {
+    position: relative;
+    pointer-events: none;
+    inline-size: 16px;
+    block-size: 16px;
+    stroke-width: 2.6;
+    color: oklch(from var(--pw-accent) calc(0.18 + clamp(0, (0.66 - l) * 1000, 1) * 0.81) 0 h);
+    scale: 0.4;
+    opacity: 0;
+    transition:
+      scale var(--pw-speed) var(--pw-ease),
+      opacity var(--pw-speed);
+  }
+  .pw-check-input:is(:checked, :indeterminate) ~ .pw-icon {
+    scale: 1;
+    opacity: 1;
+  }
+  .pw-check-text {
+    display: grid;
+    gap: 2px;
+  }
+  @media (forced-colors: active) {
+    .pw-check-input {
+      appearance: auto;
+    }
+  }
+}
