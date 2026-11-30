@@ -1,55 +1,103 @@
 {
   "name": "@adivrskic/pillow",
-  "version": "1.7.7",
-  "description": "Neumorphic design UI components",
-  "main": "dist/cjs/index.js",
-  "module": "dist/esm/index.js",
-  "files": [
-    "dist"
+  "version": "2.0.0",
+  "description": "Neumorphic React components lit by a single light source, with generated contours, an MCP server and machine-readable docs.",
+  "keywords": [
+    "neumorphism",
+    "soft-ui",
+    "react",
+    "components",
+    "design-system",
+    "contour",
+    "topographic",
+    "mcp",
+    "model-context-protocol",
+    "llms-txt"
   ],
-  "types": "dist/index.d.ts",
-  "scripts": {
-    "rollup": "rollup -c",
-    "storybook": "start-storybook -s /public -p 6006",
-    "build-storybook": "build-storybook"
+  "homepage": "https://pillow-ui.netlify.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adivrskic/pillow.git"
   },
-  "author": "Adi Vrskic",
+  "bugs": "https://github.com/adivrskic/pillow/issues",
   "license": "ISC",
-  "devDependencies": {
-    "@babel/core": "^7.20.12",
-    "@rollup/plugin-commonjs": "^24.0.1",
-    "@rollup/plugin-node-resolve": "^15.0.1",
-    "@rollup/plugin-terser": "^0.4.0",
-    "@rollup/plugin-typescript": "^11.0.0",
-    "@storybook/addon-actions": "^6.5.16",
-    "@storybook/addon-essentials": "^6.5.16",
-    "@storybook/addon-interactions": "^6.5.16",
-    "@storybook/addon-links": "^6.5.16",
-    "@storybook/builder-webpack5": "^6.5.16",
-    "@storybook/manager-webpack5": "^6.5.16",
-    "@storybook/preset-scss": "^1.0.3",
-    "@storybook/react": "^6.5.16",
-    "@storybook/testing-library": "0.0.13",
-    "@types/react": "^18.0.28",
-    "babel-loader": "^8.3.0",
-    "css-loader": "^6.7.3",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "rollup": "^3.15.0",
-    "rollup-plugin-dts": "^5.1.1",
-    "rollup-plugin-postcss": "^4.0.2",
-    "rollup-plugin-scss": "^3.0.0",
-    "sass": "^1.58.1",
-    "sass-loader": "^13.2.0",
-    "style-loader": "^3.3.1",
-    "typescript": "^4.9.5"
+  "author": "Adi Vrskic",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "pillow": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./layers.css": "./dist/layers.css",
+    "./contour": {
+      "types": "./dist/contour/index.d.ts",
+      "default": "./dist/contour/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "default": "./dist/theme/index.js"
+    },
+    "./examples": {
+      "types": "./dist/examples.d.ts",
+      "default": "./dist/examples.js"
+    },
+    "./ai": {
+      "types": "./dist/ai/index.d.ts",
+      "default": "./dist/ai/index.js"
+    },
+    "./mcp": {
+      "types": "./dist/ai/mcp.d.ts",
+      "default": "./dist/ai/mcp.js"
+    },
+    "./search": {
+      "types": "./dist/components/command-menu/search.d.ts",
+      "default": "./dist/components/command-menu/search.js"
+    },
+    "./manifest.json": "./dist/manifest.json",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "manifest": "node scripts/manifest.mjs",
+    "pretypecheck": "npm run manifest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "npm run manifest",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run build && npm test",
+    "prepack": "npm run build"
   },
   "peerDependencies": {
-    "react": "^18.2.0",
-    "webpack": "*"
+    "react": ">=18.2",
+    "react-dom": ">=18.2"
   },
-  "dependencies": {
-    "postcss": "^8.1.0",
-    "react-icons": "^4.7.1"
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.0.0",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.0.1",
+    "lightningcss": "^1.33.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }

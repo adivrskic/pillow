@@ -1,0 +1,50 @@
+@layer pillow.components {
+  .pw-pages > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pw-page-button,
+  .pw-page-gap {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-inline-size: 40px;
+    min-block-size: 40px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: calc(var(--pw-radius) * 0.75);
+    background: none;
+    color: var(--pw-ink);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .pw-page-button {
+    cursor: pointer;
+    transition: box-shadow var(--pw-speed);
+  }
+  .pw-page-button:hover {
+    box-shadow: var(--pw-raise-1);
+  }
+  .pw-page-button:is([aria-current], :active) {
+    background-color: var(--pw-well);
+    box-shadow: var(--pw-press-1);
+    color: var(--pw-accent-ink);
+    font-weight: 600;
+  }
+  .pw-page-button:disabled {
+    opacity: 0.4;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  .pw-page-button:focus-visible {
+    outline: 2px solid var(--pw-accent-ink);
+  }
+  [dir="rtl"] .pw-page-button > svg {
+    scale: -1 1;
+  }
+}

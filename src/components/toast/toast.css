@@ -1,0 +1,61 @@
+@layer pillow.components {
+  .pw-toaster[popover] {
+    position: fixed;
+    inset: auto 0 0 auto;
+    box-sizing: border-box;
+    inline-size: min(26rem, 100vw);
+    margin: 0;
+    padding: 16px;
+    border: 0;
+    background: none;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .pw-toaster:popover-open {
+    display: grid;
+    gap: 14px;
+  }
+  .pw-toaster[popover][data-position^="top"] {
+    inset-block: 0 auto;
+  }
+  .pw-toaster[popover]:is([data-position="top"], [data-position="bottom"]) {
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+  .pw-toast {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 26rem;
+    padding: 13px 14px 13px 18px;
+    border-radius: calc(var(--pw-radius) * 1.25);
+    background-color: var(--pw-base);
+    color: var(--pw-ink);
+    box-shadow: var(--pw-rim), var(--pw-raise-2);
+    outline: 1px solid var(--pw-outline);
+    outline-offset: -1px;
+    pointer-events: auto;
+  }
+  .pw-toaster .pw-toast {
+    box-shadow:
+      var(--pw-rim),
+      0 1px 2px var(--pw-shade-far),
+      0 16px 40px var(--pw-shade);
+  }
+  .pw-toast > .pw-alert-body {
+    min-block-size: 30px;
+  }
+  .pw-toast > .pw-alert-icon {
+    margin-inline-start: -4px;
+  }
+  .pw-toast > .pw-field-action {
+    margin: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pw-toaster .pw-toast {
+      animation: pw-float 260ms var(--pw-ease);
+    }
+  }
+}

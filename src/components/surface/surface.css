@@ -1,0 +1,51 @@
+@layer pillow.components {
+  .pw-surface {
+    --shadow: var(--pw-raise-2);
+    border-radius: var(--pw-surface-radius, calc(var(--pw-radius) * 1.5));
+    background-color: var(--pw-base);
+    color: var(--pw-ink);
+    box-shadow: var(--pw-rim), var(--shadow);
+    outline: 1px solid var(--pw-outline);
+    outline-offset: -1px;
+  }
+  .pw-surface[data-elevation="1"] {
+    --shadow: var(--pw-raise-1);
+  }
+  .pw-surface[data-elevation="3"] {
+    --shadow: var(--pw-raise-3);
+  }
+  .pw-surface[data-variant="pressed"] {
+    background-color: var(--pw-well);
+    box-shadow: var(--pw-press-2);
+  }
+  .pw-surface[data-variant="pressed"][data-elevation="1"] {
+    box-shadow: var(--pw-press-1);
+  }
+  .pw-surface[data-variant="convex"] {
+    background-image: linear-gradient(
+      var(--pw-away),
+      oklab(from var(--pw-base) calc(l + 0.03) a b),
+      oklab(from var(--pw-base) calc(l - 0.04) calc(a * 1.4) calc(b * 1.4))
+    );
+  }
+  .pw-surface[data-variant="concave"] {
+    background-image: linear-gradient(
+      var(--pw-away),
+      oklab(from var(--pw-base) calc(l - 0.04) calc(a * 1.4) calc(b * 1.4)),
+      oklab(from var(--pw-base) calc(l + 0.03) a b)
+    );
+  }
+  .pw-surface[data-variant="flat"] {
+    box-shadow: none;
+    background-color: transparent;
+  }
+  .pw-surface[data-padding="sm"] {
+    padding: 14px;
+  }
+  .pw-surface[data-padding="md"] {
+    padding: 24px;
+  }
+  .pw-surface[data-padding="lg"] {
+    padding: clamp(28px, 4vw, 44px);
+  }
+}

@@ -1,0 +1,25 @@
+@layer pillow.components {
+  .pw-icon-button {
+    flex: none;
+    inline-size: var(--pw-h-md);
+    padding: 0;
+    border-radius: 999px;
+    font-size: 1rem;
+  }
+  .pw-icon-button[data-size="sm"] {
+    inline-size: var(--pw-h-sm);
+    padding: 0;
+  }
+  .pw-icon-button[data-size="lg"] {
+    inline-size: var(--pw-h-lg);
+    padding: 0;
+    font-size: 1.2rem;
+  }
+  .pw-icon-button[data-shape="square"] {
+    border-radius: calc(var(--pw-radius) * 0.85);
+  }
+  .pw-icon-button[data-variant="pressed"] {
+    background: var(--pw-well);
+    box-shadow: var(--pw-press-1);
+  }
+}

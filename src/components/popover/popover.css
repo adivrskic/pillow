@@ -1,0 +1,16 @@
+@layer pillow.components {
+  .pw-popover[popover] {
+    inline-size: max-content;
+    max-inline-size: min(22rem, calc(100vw - 16px));
+    padding: 20px;
+    border-radius: calc(var(--pw-radius) * 1.25);
+    background-color: var(--pw-base);
+    color: var(--pw-ink);
+    box-shadow:
+      var(--pw-rim),
+      0 1px 2px var(--pw-shade-far),
+      0 18px 48px var(--pw-shade);
+    outline: 1px solid var(--pw-outline);
+    line-height: 1.55;
+  }
+}

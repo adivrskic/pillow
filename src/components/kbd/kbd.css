@@ -1,0 +1,22 @@
+@layer pillow.components {
+  .pw-kbd {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-inline-size: 24px;
+    min-block-size: 24px;
+    padding: 1px 7px;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 550;
+    line-height: 1.2;
+    color: var(--pw-ink-soft);
+    background: var(--pw-face);
+    box-shadow:
+      var(--pw-rim),
+      calc(var(--pw-sx) * 2px) calc(var(--pw-sy) * 2px) 3px var(--pw-shade);
+    outline: 1px solid var(--pw-outline);
+    outline-offset: -1px;
+  }
+}

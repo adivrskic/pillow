@@ -1,0 +1,61 @@
+@layer pillow.components {
+  .pw-progress {
+    display: grid;
+    gap: 9px;
+    inline-size: 100%;
+    color: var(--pw-ink);
+  }
+  .pw-progress-track {
+    position: relative;
+    block-size: 16px;
+    border-radius: 999px;
+    background-color: var(--pw-well);
+    box-shadow: var(--pw-press-1);
+    outline: 1px solid var(--pw-outline);
+    outline-offset: -1px;
+  }
+  .pw-progress-bar {
+    position: absolute;
+    inset-block: 4px;
+    inset-inline-start: 4px;
+    inline-size: max(8px, calc((100% - 8px) * var(--share)));
+    border-radius: inherit;
+    border-radius: 999px;
+    background: linear-gradient(90deg, oklab(from var(--tone) calc(l + 0.12) calc(a * 0.927 - b * 0.375) calc(a * 0.375 + b * 0.927)), var(--tone));
+    transition: inline-size 420ms var(--pw-ease);
+  }
+  .pw-progress[data-glow] .pw-progress-bar {
+    box-shadow: 0 3px 14px oklab(from var(--tone) l a b / 0.5);
+  }
+  .pw-progress-track[data-busy] {
+    overflow: clip;
+    overflow-clip-margin: 0;
+  }
+  .pw-progress-track[data-busy] > .pw-progress-bar {
+    inline-size: 34%;
+    animation: pw-slide 1.6s ease-in-out infinite alternate;
+  }
+  @keyframes pw-slide {
+    to {
+      inset-inline-start: calc(66% - 4px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pw-progress-bar {
+      transition: none;
+    }
+    .pw-progress-track[data-busy] > .pw-progress-bar {
+      inline-size: calc(100% - 8px);
+      animation: none;
+      opacity: 0.45;
+    }
+  }
+  @media (forced-colors: active) {
+    .pw-progress-track {
+      border: 1px solid CanvasText;
+    }
+    .pw-progress-bar {
+      background: Highlight;
+    }
+  }
+}

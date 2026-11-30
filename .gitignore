@@ -1,2 +1,9 @@
-dist
 node_modules
+dist
+*.tgz
+coverage
+.DS_Store
+# written by scripts/manifest.mjs
+src/ai/manifest.data.ts
+src/ai/engine.data.ts
+src/examples.ts

@@ -1,0 +1,53 @@
+@layer pillow.components {
+  .pw-contour {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    overflow: hidden;
+    contain: paint;
+    min-block-size: 8rem;
+    border-radius: calc(var(--pw-radius) * 1.5);
+    background-color: var(--pw-base);
+    color: var(--pw-ink);
+  }
+  .pw-contour:not(:has(> .pw-contour-content)) {
+    aspect-ratio: var(--ratio);
+  }
+  .pw-contour-art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: inherit;
+    background-color: oklab(from var(--pw-base) calc(l - 0.012 * var(--tint)) a b);
+    pointer-events: none;
+  }
+  .pw-contour-art > svg {
+    --reach: calc(var(--depth) * var(--pw-depth));
+    --blur: calc(var(--reach) * var(--softness) * var(--pw-soft));
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    fill: oklab(from var(--pw-base) calc(l + var(--i) * 0.008 * var(--tint)) a b);
+    filter: drop-shadow(
+        calc(var(--pw-sx) * 4.5px * var(--reach)) calc(var(--pw-sy) * 4.5px * var(--reach)) calc(4.5px * var(--blur))
+          var(--pw-shade)
+      )
+      drop-shadow(
+        calc(var(--pw-sx) * -2.5px * var(--reach)) calc(var(--pw-sy) * -2.5px * var(--reach)) calc(2.5px * var(--blur))
+          var(--pw-shine)
+      );
+  }
+  .pw-contour-content {
+    min-inline-size: 0;
+  }
+  @media (forced-colors: active) {
+    .pw-contour-art > svg {
+      fill: none;
+      stroke: GrayText;
+      filter: none;
+    }
+  }
+}

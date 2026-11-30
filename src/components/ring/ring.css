@@ -1,0 +1,66 @@
+@layer pillow.components {
+  .pw-ring {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--size);
+    block-size: var(--size);
+    border-radius: 50%;
+    background: var(--pw-face);
+    box-shadow: var(--pw-rim), var(--pw-raise-2);
+    color: var(--pw-ink);
+    outline: 1px solid var(--pw-outline);
+    outline-offset: -1px;
+  }
+  .pw-ring > * {
+    grid-area: 1 / 1;
+  }
+  .pw-ring-well {
+    inline-size: 80%;
+    block-size: 80%;
+    border-radius: 50%;
+    background-color: var(--pw-well);
+    box-shadow: var(--pw-press-2);
+  }
+  .pw-ring > svg {
+    inline-size: 100%;
+    block-size: 100%;
+    rotate: -90deg;
+    overflow: visible;
+  }
+  .pw-ring-band {
+    fill: none;
+    stroke-linecap: round;
+    transition: stroke-dasharray 600ms var(--pw-ease);
+  }
+  .pw-ring-from {
+    stop-color: var(--from, oklab(from var(--tone) calc(l + 0.1) calc(a * 0.927 - b * 0.375) calc(a * 0.375 + b * 0.927)));
+  }
+  .pw-ring-to {
+    stop-color: var(--to, var(--tone));
+  }
+  .pw-ring[data-glow] .pw-ring-band {
+    filter: drop-shadow(0 0 5px oklab(from var(--to, var(--tone)) l a b / 0.55));
+  }
+  .pw-ring-cap {
+    inline-size: calc(80% - var(--band) * 2);
+    block-size: calc(80% - var(--band) * 2);
+    border-radius: 50%;
+    background: var(--pw-face);
+    box-shadow: var(--pw-rim), var(--pw-raise-1);
+  }
+  .pw-ring-content {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-size: calc(var(--size) * 0.13);
+    font-weight: 500;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pw-ring-band {
+      transition: none;
+    }
+  }
+}

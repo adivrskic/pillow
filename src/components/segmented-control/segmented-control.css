@@ -1,0 +1,95 @@
+@layer pillow.components {
+  .pw-segments {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    padding: 4px;
+    border-radius: calc(var(--pw-radius) * 0.95);
+    background-color: var(--pw-well);
+    box-shadow: var(--pw-press-1);
+    outline: 1px solid var(--pw-outline);
+    outline-offset: -1px;
+    color: var(--pw-ink-soft);
+    font-size: 0.9375rem;
+    max-inline-size: 100%;
+  }
+  .pw-segments[data-block] {
+    display: grid;
+  }
+  .pw-segments[data-disabled] {
+    opacity: 0.5;
+  }
+  .pw-segments[data-size="sm"] {
+    font-size: 0.8125rem;
+    padding: 3px;
+  }
+  .pw-segments[data-size="lg"] {
+    font-size: 1.0625rem;
+    padding: 5px;
+  }
+  .pw-segments-thumb {
+    grid-area: 1 / 1;
+    border-radius: calc(var(--pw-radius) * 0.7);
+    background: var(--pw-face);
+    box-shadow: var(--pw-rim), var(--pw-raise-1);
+    translate: calc(var(--i) * 100%) 0;
+    transition: translate 260ms var(--pw-ease);
+  }
+  [dir="rtl"] .pw-segments-thumb {
+    translate: calc(var(--i) * -100%) 0;
+  }
+  .pw-segment {
+    grid-row: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-inline-size: 0;
+    min-block-size: calc(var(--pw-h-md) - 8px);
+    padding-inline: 14px;
+    border-radius: calc(var(--pw-radius) * 0.7);
+    font-weight: 550;
+    line-height: 1.15;
+    text-align: center;
+    cursor: pointer;
+    transition: color var(--pw-speed);
+  }
+  .pw-segment:first-of-type {
+    grid-column: 1;
+  }
+  .pw-segments[data-size="sm"] .pw-segment {
+    min-block-size: calc(var(--pw-h-sm) - 6px);
+    padding-inline: 10px;
+  }
+  .pw-segments[data-size="lg"] .pw-segment {
+    min-block-size: calc(var(--pw-h-lg) - 10px);
+    padding-inline: 20px;
+  }
+  .pw-segment:hover,
+  .pw-segment[data-on] {
+    color: var(--pw-ink);
+  }
+  .pw-segment:has(:disabled) {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  .pw-segment:has(:focus-visible) {
+    outline: 2px solid var(--pw-accent-ink);
+    outline-offset: 1px;
+  }
+  .pw-segment svg {
+    inline-size: 1.2em;
+    block-size: 1.2em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pw-segments-thumb {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .pw-segment[data-on] {
+      outline: 2px solid Highlight;
+    }
+  }
+}

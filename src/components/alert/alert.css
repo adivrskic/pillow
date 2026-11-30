@@ -1,0 +1,52 @@
+@layer pillow.components {
+  .pw-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding: 16px 18px;
+    border-radius: calc(var(--pw-radius) * 1.25);
+    background-color: var(--pw-base);
+    box-shadow: var(--pw-rim), var(--pw-raise-2);
+    color: var(--pw-ink);
+    outline: 1px solid var(--pw-outline);
+    outline-offset: -1px;
+  }
+  .pw-alert[data-variant="pressed"] {
+    background-color: var(--pw-well);
+    box-shadow: var(--pw-press-1);
+  }
+  .pw-alert-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 38px;
+    block-size: 38px;
+    border-radius: 50%;
+    color: var(--tone);
+    background-color: var(--pw-well);
+    box-shadow: var(--pw-press-1);
+    font-size: 1.1rem;
+  }
+  .pw-alert[data-variant="pressed"] > .pw-alert-icon {
+    background: var(--pw-face);
+    box-shadow: var(--pw-rim), var(--pw-raise-1);
+  }
+  .pw-alert-body {
+    flex: 1;
+    min-inline-size: 0;
+    display: grid;
+    gap: 2px;
+    align-content: center;
+    min-block-size: 38px;
+  }
+  .pw-alert-heading {
+    margin: 0;
+    font-weight: 550;
+    line-height: 1.4;
+  }
+  .pw-alert > .pw-field-action {
+    margin: 0 -6px 0 0;
+  }
+}

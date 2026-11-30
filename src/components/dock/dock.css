@@ -1,0 +1,86 @@
+@layer pillow.components {
+  .pw-dock {
+    display: inline-block;
+    padding: 9px;
+    border-radius: calc(var(--pw-radius) * 1.6);
+    background-color: var(--pw-base);
+    box-shadow: var(--pw-rim), var(--pw-raise-2);
+    color: var(--pw-ink-soft);
+    outline: 1px solid var(--pw-outline);
+    outline-offset: -1px;
+  }
+  .pw-dock[data-variant="flat"] {
+    background: none;
+    box-shadow: none;
+    outline: none;
+  }
+  .pw-dock > ul {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pw-dock[data-orientation="vertical"] > ul {
+    flex-direction: column;
+  }
+  .pw-dock-item {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 4px;
+    box-sizing: border-box;
+    min-inline-size: 54px;
+    min-block-size: 50px;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: calc(var(--pw-radius) * 1.05);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      box-shadow var(--pw-speed),
+      color var(--pw-speed);
+  }
+  .pw-dock-item:hover {
+    color: var(--pw-ink);
+  }
+  .pw-dock-item:is([aria-current], :active) {
+    color: var(--pw-accent-ink);
+    background-color: var(--pw-well);
+    box-shadow: var(--pw-press-1);
+  }
+  .pw-dock-item[aria-current] {
+    font-weight: 550;
+  }
+  .pw-dock-item:focus-visible {
+    outline: 2px solid var(--pw-accent-ink);
+  }
+  .pw-dock-icon {
+    display: inline-flex;
+  }
+  .pw-dock-icon > svg {
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+  }
+  .pw-dock-badge {
+    position: absolute;
+    inset-block-start: 3px;
+    inset-inline-end: 4px;
+    min-inline-size: 17px;
+    padding-inline: 4px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 17px;
+    text-align: center;
+    color: oklab(from var(--pw-accent) calc(0.18 + clamp(0, (0.66 - l) * 1000, 1) * 0.81) 0 0);
+    background-color: var(--pw-accent);
+  }
+}
