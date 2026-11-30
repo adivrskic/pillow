@@ -68,15 +68,15 @@
     color: var(--pw-accent-ink);
   }
   .pw-button[data-variant="solid"] {
-    --fill: oklch(from var(--pw-ink) min(l, 0.86) c h);
-    color: oklch(from var(--fill) calc(0.18 + clamp(0, (0.66 - l) * 1000, 1) * 0.81) 0 h);
+    --fill: oklab(from var(--pw-ink) min(l, 0.86) a b);
+    color: oklab(from var(--fill) calc(0.18 + clamp(0, (0.66 - l) * 1000, 1) * 0.81) 0 0);
     background: linear-gradient(
       var(--pw-away),
-      oklch(from var(--fill) calc(l + 0.05) c h),
-      oklch(from var(--fill) calc(l - 0.02) c h)
+      oklab(from var(--fill) calc(l + 0.05) a b),
+      oklab(from var(--fill) calc(l - 0.02) a b)
     );
     box-shadow:
-      inset calc(var(--pw-sx) * 1px) calc(var(--pw-sy) * 1px) 1px oklch(from var(--fill) calc(l + 0.16) c h / 0.7),
+      inset calc(var(--pw-sx) * 1px) calc(var(--pw-sy) * 1px) 1px oklab(from var(--fill) calc(l + 0.16) a b / 0.7),
       var(--pw-raise-1);
   }
   .pw-button[data-variant="solid"]:not([data-tone="neutral"]) {
@@ -87,11 +87,11 @@
   }
   .pw-button[data-variant="solid"]:hover {
     box-shadow:
-      inset calc(var(--pw-sx) * 1px) calc(var(--pw-sy) * 1px) 1px oklch(from var(--fill) calc(l + 0.16) c h / 0.7),
+      inset calc(var(--pw-sx) * 1px) calc(var(--pw-sy) * 1px) 1px oklab(from var(--fill) calc(l + 0.16) a b / 0.7),
       var(--pw-raise-2);
   }
   .pw-button[data-variant="solid"]:active {
-    box-shadow: inset calc(var(--pw-sx) * 3px) calc(var(--pw-sy) * 3px) 7px oklch(from var(--fill) calc(l - 0.14) c h);
+    box-shadow: inset calc(var(--pw-sx) * 3px) calc(var(--pw-sy) * 3px) 7px oklab(from var(--fill) calc(l - 0.14) a b);
   }
   .pw-button:focus-visible {
     outline: 2px solid var(--pw-accent-ink);

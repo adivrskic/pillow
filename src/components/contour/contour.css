@@ -19,7 +19,7 @@
     z-index: -1;
     overflow: hidden;
     border-radius: inherit;
-    background-color: oklch(from var(--pw-base) calc(l - 0.012 * var(--tint)) c h);
+    background-color: oklab(from var(--pw-base) calc(l - 0.012 * var(--tint)) a b);
     pointer-events: none;
   }
   .pw-contour-art > svg {
@@ -30,7 +30,7 @@
     inline-size: 100%;
     block-size: 100%;
     overflow: visible;
-    fill: oklch(from var(--pw-base) calc(l + var(--i) * 0.008 * var(--tint)) c h);
+    fill: oklab(from var(--pw-base) calc(l + var(--i) * 0.008 * var(--tint)) a b);
     filter: drop-shadow(
         calc(var(--pw-sx) * 4.5px * var(--reach)) calc(var(--pw-sy) * 4.5px * var(--reach)) calc(4.5px * var(--blur))
           var(--pw-shade)

@@ -15,6 +15,7 @@ A React component library. Types and JavaScript come from `tsc`, CSS is joined b
 
 - No runtime dependencies. React is a peer.
 - A component never takes a color. It uses `--pw-*` and, for meaning, `--tone`.
+- Derive colors with `oklab(from … l a b)`. Newer browsers drop the hue of nearly gray colors, so `oklch(from … l c h)` turns pale bases pink.
 - CSS goes inside `@layer pillow.components { … }` at the top level of the file. The build makes an unlayered copy from it. No bare element selectors.
 - Use the native element where there is one. Everything works from the keyboard.
 - Files with state or effects start with `'use client'`.

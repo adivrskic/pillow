@@ -48,10 +48,10 @@
     inset-inline-start: 3px;
     block-size: 6px;
     inline-size: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--share) - 3px);
-    background: linear-gradient(90deg, oklch(from var(--pw-accent) calc(l + 0.1) c calc(h + 22)), var(--pw-accent));
+    background: linear-gradient(90deg, oklab(from var(--pw-accent) calc(l + 0.1) calc(a * 0.927 - b * 0.375) calc(a * 0.375 + b * 0.927)), var(--pw-accent));
   }
   .pw-slider[data-glow] .pw-slider-track::after {
-    box-shadow: 0 2px 12px oklch(from var(--pw-accent) l c h / 0.55);
+    box-shadow: 0 2px 12px oklab(from var(--pw-accent) l a b / 0.55);
   }
   .pw-slider-input {
     position: relative;
@@ -97,7 +97,7 @@
     outline-offset: 2px;
   }
   [dir="rtl"] .pw-slider-track::after {
-    background: linear-gradient(-90deg, oklch(from var(--pw-accent) calc(l + 0.1) c calc(h + 22)), var(--pw-accent));
+    background: linear-gradient(-90deg, oklab(from var(--pw-accent) calc(l + 0.1) calc(a * 0.927 - b * 0.375) calc(a * 0.375 + b * 0.927)), var(--pw-accent));
   }
   @media (forced-colors: active) {
     .pw-slider-track::before {

@@ -21,11 +21,11 @@
     inline-size: max(8px, calc((100% - 8px) * var(--share)));
     border-radius: inherit;
     border-radius: 999px;
-    background: linear-gradient(90deg, oklch(from var(--tone) calc(l + 0.12) c calc(h + 22)), var(--tone));
+    background: linear-gradient(90deg, oklab(from var(--tone) calc(l + 0.12) calc(a * 0.927 - b * 0.375) calc(a * 0.375 + b * 0.927)), var(--tone));
     transition: inline-size 420ms var(--pw-ease);
   }
   .pw-progress[data-glow] .pw-progress-bar {
-    box-shadow: 0 3px 14px oklch(from var(--tone) l c h / 0.5);
+    box-shadow: 0 3px 14px oklab(from var(--tone) l a b / 0.5);
   }
   .pw-progress-track[data-busy] {
     overflow: clip;

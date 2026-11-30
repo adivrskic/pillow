@@ -25,12 +25,12 @@
     background: linear-gradient(
       to top,
       var(--from, var(--tone)),
-      var(--to, oklch(from var(--tone) calc(l + 0.12) c calc(h + 22)))
+      var(--to, oklab(from var(--tone) calc(l + 0.12) calc(a * 0.927 - b * 0.375) calc(a * 0.375 + b * 0.927)))
     );
     transition: block-size 500ms var(--pw-ease);
   }
   .pw-meter[data-glow] .pw-meter-bar {
-    box-shadow: 0 4px 18px oklch(from var(--from, var(--tone)) l c h / 0.5);
+    box-shadow: 0 4px 18px oklab(from var(--from, var(--tone)) l a b / 0.5);
   }
   .pw-meter-text {
     display: grid;

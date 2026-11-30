@@ -6,7 +6,7 @@
     border-radius: calc(var(--pw-radius) * 0.7);
     font-size: 0.8125rem;
     line-height: 1.4;
-    color: oklch(from var(--pw-ink) calc(0.16 + clamp(0, (0.66 - l) * 1000, 1) * 0.83) 0 h);
+    color: oklab(from var(--pw-ink) calc(0.16 + clamp(0, (0.66 - l) * 1000, 1) * 0.83) 0 0);
     background-color: var(--pw-ink);
     box-shadow: 0 8px 24px var(--pw-shade);
   }

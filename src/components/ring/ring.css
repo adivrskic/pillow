@@ -34,13 +34,13 @@
     transition: stroke-dasharray 600ms var(--pw-ease);
   }
   .pw-ring-from {
-    stop-color: var(--from, oklch(from var(--tone) calc(l + 0.1) c calc(h + 22)));
+    stop-color: var(--from, oklab(from var(--tone) calc(l + 0.1) calc(a * 0.927 - b * 0.375) calc(a * 0.375 + b * 0.927)));
   }
   .pw-ring-to {
     stop-color: var(--to, var(--tone));
   }
   .pw-ring[data-glow] .pw-ring-band {
-    filter: drop-shadow(0 0 5px oklch(from var(--to, var(--tone)) l c h / 0.55));
+    filter: drop-shadow(0 0 5px oklab(from var(--to, var(--tone)) l a b / 0.55));
   }
   .pw-ring-cap {
     inline-size: calc(80% - var(--band) * 2);

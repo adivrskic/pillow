@@ -65,33 +65,38 @@
     --pw-away: calc(var(--pw-light) + 180deg);
 
     /* The same material, in shade and in light. */
-    --pw-shade: oklch(
-      from var(--pw-base) calc(l - (0.085 + 0.03 * l) * var(--pw-intensity)) calc(c * 2.2) h
-    );
-    --pw-shade-far: oklch(from var(--pw-shade) l c h / 0.55);
-    --pw-shine: oklch(from var(--pw-base) calc(l + (0.04 + 0.05 * l) * var(--pw-intensity)) c h);
-    --pw-shine-far: oklch(from var(--pw-shine) l c h / 0.65);
-    --pw-hi: oklch(from var(--pw-base) calc(l + 0.022) c h);
-    --pw-lo: oklch(from var(--pw-base) calc(l - 0.022) calc(c * 1.25) h);
-    --pw-well: oklch(from var(--pw-base) calc(l - 0.016) calc(c * 1.2) h);
+    --pw-shade: oklab(from var(--pw-base) calc(l - (0.085 + 0.03 * l) * var(--pw-intensity)) calc(a * 2.2) calc(b * 2.2));
+    --pw-shade-far: oklab(from var(--pw-shade) l a b / 0.55);
+    --pw-shine: oklab(from var(--pw-base) calc(l + (0.04 + 0.05 * l) * var(--pw-intensity)) a b);
+    --pw-shine-far: oklab(from var(--pw-shine) l a b / 0.65);
+    --pw-hi: oklab(from var(--pw-base) calc(l + 0.022) a b);
+    --pw-lo: oklab(from var(--pw-base) calc(l - 0.022) calc(a * 1.25) calc(b * 1.25));
+    --pw-well: oklab(from var(--pw-base) calc(l - 0.016) calc(a * 1.2) calc(b * 1.2));
 
     /* Ink flips between dark and pale with the lightness of the base. */
-    --pw-ink: oklch(
-      from var(--pw-base) calc(0.4 + clamp(0, (0.6 - l) * 1000, 1) * 0.52)
-        calc(min(c * 5, 0.095) * (1 - clamp(0, (0.6 - l) * 1000, 1) * 0.7)) h
+    --pw-ink: oklab(
+      from var(--pw-base)
+      calc(0.4 + clamp(0, (0.6 - l) * 1000, 1) * 0.52)
+      calc(a * min(5, 0.095 / max(hypot(a, b), 0.0001)) * (1 - clamp(0, (0.6 - l) * 1000, 1) * 0.7))
+      calc(b * min(5, 0.095 / max(hypot(a, b), 0.0001)) * (1 - clamp(0, (0.6 - l) * 1000, 1) * 0.7))
     );
-    --pw-ink-soft: oklch(
-      from var(--pw-base) calc(0.475 + clamp(0, (0.6 - l) * 1000, 1) * 0.285)
-        calc(min(c * 4, 0.075) * (1 - clamp(0, (0.6 - l) * 1000, 1) * 0.6)) h
+    --pw-ink-soft: oklab(
+      from var(--pw-base)
+      calc(0.475 + clamp(0, (0.6 - l) * 1000, 1) * 0.285)
+      calc(a * min(4, 0.075 / max(hypot(a, b), 0.0001)) * (1 - clamp(0, (0.6 - l) * 1000, 1) * 0.6))
+      calc(b * min(4, 0.075 / max(hypot(a, b), 0.0001)) * (1 - clamp(0, (0.6 - l) * 1000, 1) * 0.6))
     );
-    --pw-line: oklch(
-      from var(--pw-base) calc(0.585 + clamp(0, (0.6 - l) * 1000, 1) * 0.035) calc(min(c * 4, 0.07) * (1 - clamp(0, (0.6 - l) * 1000, 1) * 0.4)) h
+    --pw-line: oklab(
+      from var(--pw-base)
+      calc(0.585 + clamp(0, (0.6 - l) * 1000, 1) * 0.035)
+      calc(a * min(4, 0.07 / max(hypot(a, b), 0.0001)) * (1 - clamp(0, (0.6 - l) * 1000, 1) * 0.4))
+      calc(b * min(4, 0.07 / max(hypot(a, b), 0.0001)) * (1 - clamp(0, (0.6 - l) * 1000, 1) * 0.4))
     );
-    --pw-tint: oklch(from var(--pw-ink) l c h / 0.05);
+    --pw-tint: oklab(from var(--pw-ink) l a b / 0.05);
 
     --pw-accent-ink: light-dark(
-      oklch(from var(--pw-accent) min(l, 0.5) c h),
-      oklch(from var(--pw-accent) max(l, 0.76) c h)
+      oklab(from var(--pw-accent) min(l, 0.5) a b),
+      oklab(from var(--pw-accent) max(l, 0.76) a b)
     );
     --pw-success: light-dark(oklch(0.44 0.1 160), oklch(0.8 0.13 160));
     --pw-warning: light-dark(oklch(0.455 0.1 65), oklch(0.82 0.13 75));
@@ -100,7 +105,7 @@
 
     /* An edge that catches the light. */
     --pw-rim: inset calc(var(--pw-sx) * 1.2px) calc(var(--pw-sy) * 1.2px) 0.5px
-      oklch(from var(--pw-shine) l c h / 0.8);
+      oklab(from var(--pw-shine) l a b / 0.8);
 
     --pw-raise-1:
       calc(var(--pw-sx) * 3px * var(--pw-depth)) calc(var(--pw-sy) * 3px * var(--pw-depth))

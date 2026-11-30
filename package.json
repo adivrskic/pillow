@@ -76,7 +76,9 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "manifest": "node scripts/manifest.mjs",
+    "pretypecheck": "npm run manifest",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "npm run manifest",
     "test": "vitest run",
     "check": "npm run typecheck && npm run build && npm test",
     "prepack": "npm run build"

@@ -41,7 +41,7 @@
     border-radius: 50%;
     background: conic-gradient(
       from -135deg,
-      oklch(from var(--pw-accent) calc(l + 0.1) c calc(h + 22)),
+      oklab(from var(--pw-accent) calc(l + 0.1) calc(a * 0.927 - b * 0.375) calc(a * 0.375 + b * 0.927)),
       var(--pw-accent) var(--arc),
       transparent 0
     );

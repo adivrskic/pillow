@@ -24,15 +24,15 @@
   .pw-surface[data-variant="convex"] {
     background-image: linear-gradient(
       var(--pw-away),
-      oklch(from var(--pw-base) calc(l + 0.03) c h),
-      oklch(from var(--pw-base) calc(l - 0.04) calc(c * 1.4) h)
+      oklab(from var(--pw-base) calc(l + 0.03) a b),
+      oklab(from var(--pw-base) calc(l - 0.04) calc(a * 1.4) calc(b * 1.4))
     );
   }
   .pw-surface[data-variant="concave"] {
     background-image: linear-gradient(
       var(--pw-away),
-      oklch(from var(--pw-base) calc(l - 0.04) calc(c * 1.4) h),
-      oklch(from var(--pw-base) calc(l + 0.03) c h)
+      oklab(from var(--pw-base) calc(l - 0.04) calc(a * 1.4) calc(b * 1.4)),
+      oklab(from var(--pw-base) calc(l + 0.03) a b)
     );
   }
   .pw-surface[data-variant="flat"] {

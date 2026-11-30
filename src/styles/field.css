@@ -48,7 +48,7 @@
     font-size: 1.0625rem;
   }
   .pw-field-box:hover {
-    outline-color: oklch(from var(--pw-line) l c h / 0.45);
+    outline-color: oklab(from var(--pw-line) l a b / 0.45);
   }
   .pw-field-box:focus-within {
     outline: 2px solid var(--pw-accent-ink);

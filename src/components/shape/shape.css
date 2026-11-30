@@ -47,15 +47,15 @@
     inset: 0;
     background: linear-gradient(
       var(--pw-away),
-      oklch(from var(--pw-base) calc(l + 0.035) c h),
-      oklch(from var(--pw-base) calc(l - 0.05) calc(c * 1.4) h)
+      oklab(from var(--pw-base) calc(l + 0.035) a b),
+      oklab(from var(--pw-base) calc(l - 0.05) calc(a * 1.4) calc(b * 1.4))
     );
   }
   .pw-shape[data-variant="concave"] > .pw-shape-curve {
     background: linear-gradient(
       var(--pw-away),
-      oklch(from var(--pw-base) calc(l - 0.05) calc(c * 1.4) h),
-      oklch(from var(--pw-base) calc(l + 0.035) c h)
+      oklab(from var(--pw-base) calc(l - 0.05) calc(a * 1.4) calc(b * 1.4)),
+      oklab(from var(--pw-base) calc(l + 0.035) a b)
     );
   }
   .pw-shape-content {

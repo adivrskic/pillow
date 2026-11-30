@@ -26,7 +26,7 @@
   }
   .pw-badge[data-variant="solid"] {
     background-color: var(--tone);
-    color: oklch(from var(--tone) calc(0.18 + clamp(0, (0.66 - l) * 1000, 1) * 0.81) 0 h);
+    color: oklab(from var(--tone) calc(0.18 + clamp(0, (0.66 - l) * 1000, 1) * 0.81) 0 0);
     box-shadow: var(--pw-raise-1);
   }
   .pw-badge-dot {

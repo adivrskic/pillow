@@ -80,7 +80,7 @@
     font-weight: 600;
     line-height: 17px;
     text-align: center;
-    color: oklch(from var(--pw-accent) calc(0.18 + clamp(0, (0.66 - l) * 1000, 1) * 0.81) 0 h);
+    color: oklab(from var(--pw-accent) calc(0.18 + clamp(0, (0.66 - l) * 1000, 1) * 0.81) 0 0);
     background-color: var(--pw-accent);
   }
 }

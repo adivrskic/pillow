@@ -53,7 +53,7 @@
     transition: background-color var(--pw-speed);
   }
   .pw-switch-input:checked {
-    background-color: oklch(from var(--pw-accent) l c h / 0.22);
+    background-color: oklab(from var(--pw-accent) l a b / 0.22);
   }
   .pw-switch-input:focus-visible {
     outline: 2px solid var(--pw-accent-ink);
