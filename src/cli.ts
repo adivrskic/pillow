@@ -9,6 +9,7 @@ import { findComponent } from './ai/find.ts';
 import { manifest } from './ai/manifest.data.ts';
 import { componentMarkdown } from './ai/markdown.ts';
 import { createPillowMcp } from './ai/mcp.ts';
+import { color, num } from './ai/tools.ts';
 import { CONTOUR_PATTERNS, createContourSvg, randomSeed, type ContourPattern } from './contour/index.ts';
 import { createTheme } from './theme/index.ts';
 
@@ -95,10 +96,11 @@ function check(files: string[]) {
     return;
   }
   let total = 0;
+  let missing = 0;
   for (const file of files) {
     if (!existsSync(file)) {
       console.error(`${file} doesn’t exist.`);
-      process.exitCode = 2;
+      missing++;
       continue;
     }
     for (const f of checkUsage(readFileSync(file, 'utf8'), manifest).findings) {
@@ -106,14 +108,27 @@ function check(files: string[]) {
       console.log(`${file}:${f.line}  ${f.severity}  ${f.component}: ${f.message}`);
     }
   }
-  console.log(total ? `${total} to fix.` : 'No problems found.');
-  if (total) process.exitCode = 1;
+  // A file that wasn't read can't be called clean.
+  if (total) console.log(`${total} to fix.`);
+  else if (!missing) console.log('No problems found.');
+  else if (missing < files.length) console.log('No problems found in the other files.');
+  process.exitCode = missing ? 2 : total ? 1 : 0;
 }
 
+/** Flags arrive as text. Anything that isn't a number becomes NaN, which `num` turns away. */
+const numeric = (value: string | undefined) => (value === undefined ? undefined : value.trim() ? Number(value) : Number.NaN);
+
 const [command, ...rest] = process.argv.slice(2);
+// parseArgs reads "-45" as a flag of its own, so a negative number is joined to the flag before it.
+const flagArgs = rest.reduce<string[]>((out, arg) => {
+  const last = out.at(-1);
+  if (/^-\.?\d/.test(arg) && last?.startsWith('--') && !last.includes('=')) out[out.length - 1] = `${last}=${arg}`;
+  else out.push(arg);
+  return out;
+}, []);
 const options = () =>
   parseArgs({
-    args: rest,
+    args: flagArgs,
     allowPositionals: true,
     options: { base: { type: 'string' }, accent: { type: 'string' }, light: { type: 'string' }, pattern: { type: 'string' }, seed: { type: 'string' }, levels: { type: 'string' }, raised: { type: 'boolean' }, out: { type: 'string', short: 'o' } },
   }).values;
@@ -134,7 +149,8 @@ try {
       break;
     case 'theme': {
       const o = options();
-      const theme = createTheme({ base: o.base, accent: o.accent, light: o.light === undefined ? undefined : Number(o.light) });
+      const flags = { '--base': o.base, '--accent': o.accent, '--light': numeric(o.light) };
+      const theme = createTheme({ base: color(flags, '--base'), accent: color(flags, '--accent'), light: num(flags, '--light', -360, 360) });
       console.log(theme.css);
       for (const c of theme.checks) console.log(`${c.pass ? 'passes' : 'FAILS '}  ${c.label}: ${c.ratio}:1, needs ${c.needs}:1`);
       if (!theme.pass) process.exitCode = 1;
@@ -144,8 +160,9 @@ try {
       const o = options();
       const pattern = (o.pattern ?? 'islands') as ContourPattern;
       if (!CONTOUR_PATTERNS.includes(pattern)) throw new Error(`--pattern must be one of ${CONTOUR_PATTERNS.join(', ')}.`);
+      const flags = { '--base': o.base, '--light': numeric(o.light), '--levels': numeric(o.levels) };
       const seed = o.seed ?? randomSeed();
-      const svg = createContourSvg({ pattern, seed, levels: Number(o.levels ?? 5), mode: o.raised ? 'raised' : 'carved', base: o.base, light: o.light === undefined ? undefined : Number(o.light) });
+      const svg = createContourSvg({ pattern, seed, levels: Math.round(num(flags, '--levels', 1, 12) ?? 5), mode: o.raised ? 'raised' : 'carved', base: color(flags, '--base'), light: num(flags, '--light', -360, 360) });
       if (o.out) {
         writeFileSync(o.out, svg);
         console.log(`${o.out}, seed ${seed}`);

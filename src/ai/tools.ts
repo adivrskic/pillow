@@ -16,13 +16,14 @@ const str = (args: Record<string, unknown>, name: string, max: number, required 
   if (value.length > max) throw new ToolRefusal(`${name} is too long. The limit is ${max.toLocaleString('en-US')} characters.`);
   return value.trim();
 };
-const num = (args: Record<string, unknown>, name: string, min: number, max: number): number | undefined => {
+// The command line checks its flags with num and color too, so both turn away the same input.
+export const num = (args: Record<string, unknown>, name: string, min: number, max: number): number | undefined => {
   const value = args[name];
   if (value === undefined) return undefined;
   if (typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max) throw new ToolRefusal(`${name} must be a number from ${min} to ${max}.`);
   return value;
 };
-const color = (args: Record<string, unknown>, name: string): string | undefined => {
+export const color = (args: Record<string, unknown>, name: string): string | undefined => {
   const value = args[name];
   if (value === undefined) return undefined;
   if (typeof value !== 'string' || !/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value.trim())) throw new ToolRefusal(`${name} must be a hex color, such as #e4ddf7.`);
